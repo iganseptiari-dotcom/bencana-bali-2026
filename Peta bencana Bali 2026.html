@@ -1,0 +1,75 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Peta bencana Bali 2026</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="Peta interaktif Pulau Bali berisi titik bencana alam 2026 yang menelan korban. Pembaca bisa menyaring banjir atau longsor, mengklik titik untuk melihat korban dan sumber, serta melihat rincian tiap kejadian.">
+<style>
+/* layout: ringkasan, filter, peta + detail, grafik, tabel */
+:root{--bg:#f3f6f7;--card:#fff;--fg:#14252b;--mut:#566a72;--line:#d5dfe2;--sea:#dcebef;--land:#c5d3c0;--banjir:#1668b3;--longsor:#b35a14;--mati:#a62b3c;--hilang:#7a6a00}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f181c;--card:#162329;--fg:#e6eef0;--mut:#9bb0b7;--line:#2c3e45;--sea:#10242c;--land:#31463a;--banjir:#62aef0;--longsor:#f09a55;--mati:#f27886;--hilang:#d9c34a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f181c;--card:#162329;--fg:#e6eef0;--mut:#9bb0b7;--line:#2c3e45;--sea:#10242c;--land:#31463a;--banjir:#62aef0;--longsor:#f09a55;--mati:#f27886;--hilang:#d9c34a;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:15px/1.55 Inter,system-ui,sans-serif;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main{max-width:1000px;margin:auto;padding-block:24px;display:grid;gap:20px}
+main>*{min-width:0}
+h1,h2{font-family:"Space Grotesk",system-ui,sans-serif;margin:0;line-height:1.2;text-wrap:balance}h1{font-size:28px}h2{font-size:18px;margin-bottom:10px}
+p{margin:6px 0;color:var(--mut)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.stat{font:600 30px "Space Grotesk",sans-serif;margin-right:18px}.stat small{font:400 14px Inter,sans-serif;color:var(--mut);margin-left:6px}
+button{font:inherit;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:6px 14px;cursor:pointer}
+button[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
+:focus-visible{outline:2px solid var(--banjir);outline-offset:2px}
+.grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:14px}
+@media(max-width:700px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px;min-width:0}
+svg{display:block;width:100%;height:auto;background:var(--sea);border-radius:6px}
+.m{cursor:pointer}.m circle{stroke:var(--card);stroke-width:2}.m.on circle{stroke:var(--fg);stroke-width:3}
+.m text{font:700 13px Inter,sans-serif;fill:var(--card);text-anchor:middle;pointer-events:none}
+.bar{display:grid;grid-template-columns:130px 1fr;gap:10px;align-items:center;width:100%;text-align:left;border:0;background:none;padding:4px}
+.bar[aria-pressed="true"]{background:var(--sea);color:var(--fg)}
+.u{display:flex;gap:4px}.u i{width:22px;height:18px;border-radius:3px;background:var(--mati)}.u i.h{background:none;border:2px dashed var(--hilang);box-sizing:border-box}
+.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:680px;font-size:14px}
+th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}tr.on td{background:var(--sea)}tbody tr{cursor:pointer}
+a{color:var(--banjir)}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Space+Grotesk:wght@600&display=swap">
+<main>
+<header><h1>Bencana alam di Bali yang menelan korban, 2026</h1><p>Berdasarkan pemberitaan sampai 29 Desember 2026.</p>
+<div class="row" id="stats"></div></header>
+<div class="row" id="filter" role="group" aria-label="Saring jenis bencana"></div>
+<div class="grid"><section class="card"><h2>Lokasi kejadian</h2><svg id="map" viewBox="0 0 700 440" role="group" aria-label="Peta Bali"></svg><p>Biru: banjir. Jingga: longsor. Angka: jumlah korban meninggal dan hilang. Posisi titik adalah perkiraan tingkat desa.</p></section>
+<section class="card" id="detail" aria-live="polite"></section></div>
+
+</main>
+<script>
+const B=[[[115.549,-8.667],[115.574,-8.672],[115.588,-8.696],[115.599,-8.719],[115.617,-8.74],[115.624,-8.768],[115.606,-8.787],[115.588,-8.807],[115.559,-8.799],[115.505,-8.761],[115.487,-8.741],[115.473,-8.736],[115.469,-8.731],[115.473,-8.724],[115.505,-8.679],[115.516,-8.67],[115.534,-8.674],[115.549,-8.667]],[[115.621,-8.289],[115.653,-8.319],[115.693,-8.344],[115.714,-8.375],[115.7,-8.419],[115.689,-8.429],[115.66,-8.456],[115.639,-8.466],[115.617,-8.493],[115.606,-8.501],[115.534,-8.506],[115.523,-8.512],[115.516,-8.534],[115.498,-8.549],[115.365,-8.598],[115.322,-8.623],[115.289,-8.658],[115.268,-8.699],[115.253,-8.714],[115.232,-8.721],[115.214,-8.728],[115.203,-8.746],[115.207,-8.77],[115.221,-8.788],[115.228,-8.782],[115.225,-8.778],[115.214,-8.761],[115.232,-8.755],[115.239,-8.772],[115.235,-8.821],[115.228,-8.831],[115.214,-8.839],[115.196,-8.848],[115.181,-8.851],[115.156,-8.853],[115.135,-8.851],[115.113,-8.846],[115.095,-8.834],[115.095,-8.819],[115.117,-8.804],[115.16,-8.782],[115.171,-8.768],[115.181,-8.746],[115.185,-8.723],[115.178,-8.704],[115.174,-8.697],[115.156,-8.662],[115.149,-8.658],[115.138,-8.655],[115.131,-8.652],[115.102,-8.63],[115.091,-8.615],[115.084,-8.601],[115.077,-8.586],[115.059,-8.571],[115.023,-8.549],[114.955,-8.485],[114.926,-8.468],[114.796,-8.405],[114.757,-8.398],[114.638,-8.398],[114.605,-8.387],[114.573,-8.363],[114.548,-8.334],[114.469,-8.218],[114.447,-8.121],[114.454,-8.094],[114.483,-8.089],[114.505,-8.091],[114.519,-8.1],[114.526,-8.113],[114.541,-8.128],[114.555,-8.133],[114.569,-8.13],[114.598,-8.111],[114.613,-8.121],[114.634,-8.127],[114.674,-8.132],[114.692,-8.135],[114.857,-8.192],[114.893,-8.181],[114.983,-8.181],[115.023,-8.172],[115.063,-8.143],[115.135,-8.073],[115.174,-8.056],[115.192,-8.056],[115.214,-8.059],[115.235,-8.067],[115.253,-8.079],[115.268,-8.089],[115.336,-8.105],[115.502,-8.172],[115.534,-8.194],[115.567,-8.221],[115.621,-8.289]]];
+const tirto=["Tirto","https://tirto.id/cuaca-ekstrem-bali-lansia-tertimbun-longsor-hingga-bocah-hanyut-id7N"];
+const D=[
+["6 Mar","Desa Banjar, Buleleng","Banjir bandang","banjir",-8.19,114.97,3,1,"Dewa Ketut Adi Suarjaya (55), Komang Suci (44), Kadek Wahyu (12)","Putu Wini Lestari (17)",[["detikBali","https://www.detik.com/bali/berita/d-8390572/pilu-banjir-bandang-buleleng-tewas-saat-selamatkan-mobil-1-anak-masih-hilang"],["BaliPost","https://www.balipost.com/news/2026/03/08/533751/Satu-Korban-Banjir-Bandang-Banjar...html"]]],
+["12 Jun","Baktiseraga, Buleleng","Banjir","banjir",-8.125,115.075,1,0,"Ricardo Razaq Alghivieri (20)","",[["CNN Indonesia","https://cnnindonesia.com/nasional/20260612191712-20-1368550/rumah-diterjang-banjir-mahasiswa-terseret-arus-di-buleleng-bali"]]],
+["1 Nov","Pelaga, Badung","Longsor di area glamping","longsor",-8.30,115.23,0,2,"","Bangkit Khoirul Mubarok (28), Sacha Erich Schubert (56)",[["Kompas","https://denpasar.kompas.com/read/2026/11/09/144157378/pencarian-2-korban-longsor-di-ecopark-pelaga-bali-ditutup-setelah-7-hari"]]],
+["23 Nov","Kapal, Mengwi, Badung","Terseret arus saat banjir","banjir",-8.55,115.18,1,0,"Anak perempuan (10)","",[["ANTARA Bali","https://bali.antaranews.com/berita/419695/ada-20-titik-bencana-dampak-hujan-lebat-pada-minggu-malam"],tirto]],
+["23 Nov","Sidemen, Karangasem","Longsor menimpa rumah","longsor",-8.48,115.45,1,0,"Perempuan lansia (65)","",[["BaliPost","https://www.balipost.com/news/2026/11/23/598956/Hujan-Ekstrem-Picu-20-Titik...html"],tirto]],
+["14 Des","Songan, Kintamani, Bangli","Banjir bandang","banjir",-8.215,115.40,4,0,"Jro Wayan Kanten (17), I Kadek Agus (11), I Ketut Arnawa (8), Ni Ketut Suliyani (7)","",[["CNN Indonesia","https://www.cnnindonesia.com/nasional/20261216121259-20-1439495/anak-11-tahun-terseret-banjir-bali-ditemukan-tewas-terapung-di-laut"]]]
+];
+let f="semua",sel=0;
+const $=i=>document.getElementById(i);
+const P=(lon,lat)=>[20+(lon-114.42)/1.32*660,20+(-8.04-lat)/.82*415];
+const src=d=>d[10].map(s=>`<a href="${s[1]}" target="_blank" rel="noopener">${s[0]}</a>`).join(", ");
+function draw(){
+const v=D.map((d,i)=>[d,i]).filter(([d])=>f==="semua"||d[3]===f);
+if(!v.some(x=>x[1]===sel))sel=v[0][1];
+$("filter").innerHTML=["semua","banjir","longsor"].map(k=>`<button data-f="${k}" aria-pressed="${f===k}">${k[0].toUpperCase()+k.slice(1)}</button>`).join("");
+const sum=n=>v.reduce((a,[d])=>a+d[n],0);
+$("stats").innerHTML=`<span class="stat" style="color:var(--mati)">${sum(6)}<small>meninggal</small></span><span class="stat" style="color:var(--hilang)">${sum(7)}<small>hilang</small></span><span class="stat">${v.length}<small>kejadian</small></span>`;
+$("map").innerHTML=B.map(r=>`<path d="M${r.map(p=>P(...p).map(n=>n.toFixed(1))).join("L")}Z" style="fill:var(--land);stroke:var(--mut)"/>`).join("")+v.map(([d,i])=>{const[x,y]=P(d[5],d[4]),n=d[6]+d[7];return`<g class="m${i===sel?" on":""}" data-i="${i}" tabindex="0" role="button" aria-label="${d[1]}, ${d[2]}"><circle cx="${x}" cy="${y}" r="${11+n*2}" style="fill:var(--${d[3]})"/><text x="${x}" y="${y+5}">${n}</text></g>`}).join("");
+const d=D[sel];
+$("detail").innerHTML=`<h2>${d[1]}</h2><p>${d[0]} 2026 · ${d[2]}</p><p><b style="color:var(--mati)">Meninggal: ${d[6]}</b><br>${d[8]||"-"}</p><p><b style="color:var(--hilang)">Hilang: ${d[7]}</b><br>${d[9]||"-"}</p><p>Sumber: ${src(d)}</p>`;
+}
+function pick(e){if(e.target.closest("a"))return;const t=e.target.closest("[data-i],[data-f]");if(!t)return;const k=t.dataset.i!=null?`[data-i="${t.dataset.i}"]`:`[data-f="${t.dataset.f}"]`,box=t.parentNode.id;
+if(t.dataset.f)f=t.dataset.f;else sel=+t.dataset.i;draw();
+if(box)$(box).querySelector(k)?.focus({preventScroll:true})}
+document.addEventListener("click",pick);
+document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.closest("g.m")){e.preventDefault();pick(e)}});
+draw();
+</script>
+
+</body></html>
